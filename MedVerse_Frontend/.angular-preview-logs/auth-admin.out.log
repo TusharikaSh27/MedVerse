@@ -1,0 +1,189 @@
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m221.84 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m                [2m | [22m [36m90.20 kB[39m[2m | [22m
+[32mchunk-4KHTTFD6.js[39m  [2m | [22m[2m-[22m                        [2m | [22m  [36m4.37 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                   [2m | [22m[36m317 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m            [2m | [22m[1m316.73 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-R3DZHFBH.js[39m  [2m | [22m[2madmin-dashboard-component[22m[2m | [22m [36m40.56 kB[39m[2m | [22m
+[32mchunk-KG52EEHC.js[39m  [2m | [22m[2m-[22m                        [2m | [22m [36m21.50 kB[39m[2m | [22m
+[32mchunk-4TGWP6N5.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m14.21 kB[39m[2m | [22m
+[32mchunk-ARPZM4QD.js[39m  [2m | [22m[2malerts-component[22m         [2m | [22m [36m12.70 kB[39m[2m | [22m
+[32mchunk-4P7SRXPF.js[39m  [2m | [22m[2mreports-component[22m        [2m | [22m [36m12.66 kB[39m[2m | [22m
+[32mchunk-E23HAEEA.js[39m  [2m | [22m[2mprofiles-component[22m       [2m | [22m [36m11.00 kB[39m[2m | [22m
+
+Application bundle generation complete. [8.935 seconds]
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4202[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m              [2m | [22m[36m221.84 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mchunk-R4URIQDL.js[39m  [2m | [22m[2mprofiles-component[22m[2m | [22m [36m12.49 kB[39m[2m | [22m
+
+Application bundle generation complete. [2.712 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m              [2m | [22m[36m221.84 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mchunk-7PLCHD2Q.js[39m  [2m | [22m[2mprofiles-component[22m[2m | [22m [36m13.54 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.347 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m              [2m | [22m[36m221.84 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mchunk-MELL2MIE.js[39m  [2m | [22m[2mprofiles-component[22m[2m | [22m [36m13.79 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.572 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m222.31 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.849 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.668 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-IW4XEF5Y.js[39m  [2m | [22m[2madmin-dashboard-component[22m[2m | [22m [36m40.56 kB[39m[2m | [22m
+[32mchunk-FPXETR4B.js[39m  [2m | [22m[2m-[22m                        [2m | [22m [36m21.50 kB[39m[2m | [22m
+[32mchunk-ZK4GXG6W.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m14.21 kB[39m[2m | [22m
+[32mchunk-4HYLNHML.js[39m  [2m | [22m[2mprofiles-component[22m       [2m | [22m [36m13.79 kB[39m[2m | [22m
+[32mchunk-5WXVQFLM.js[39m  [2m | [22m[2malerts-component[22m         [2m | [22m [36m12.70 kB[39m[2m | [22m
+[32mchunk-GMRZPU7K.js[39m  [2m | [22m[2mreports-component[22m        [2m | [22m [36m12.66 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.603 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.341 seconds]
+
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m                [2m | [22m [36m90.20 kB[39m[2m | [22m
+[32mchunk-4KHTTFD6.js[39m  [2m | [22m[2m-[22m                        [2m | [22m  [36m4.37 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                   [2m | [22m[36m317 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m            [2m | [22m[1m317.27 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-IW4XEF5Y.js[39m  [2m | [22m[2madmin-dashboard-component[22m[2m | [22m [36m40.56 kB[39m[2m | [22m
+[32mchunk-FPXETR4B.js[39m  [2m | [22m[2m-[22m                        [2m | [22m [36m21.50 kB[39m[2m | [22m
+[32mchunk-YKM7BK5B.js[39m  [2m | [22m[2mprofiles-component[22m       [2m | [22m [36m14.23 kB[39m[2m | [22m
+[32mchunk-ZK4GXG6W.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m14.21 kB[39m[2m | [22m
+[32mchunk-5WXVQFLM.js[39m  [2m | [22m[2malerts-component[22m         [2m | [22m [36m12.70 kB[39m[2m | [22m
+[32mchunk-GMRZPU7K.js[39m  [2m | [22m[2mreports-component[22m        [2m | [22m [36m12.66 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.259 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m              [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m             [2m | [22m [1mRaw size[22m
+[32mchunk-XBIZBXIB.js[39m  [2m | [22m[2mprofiles-component[22m[2m | [22m [36m14.43 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.384 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-GEMIUXHS.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m14.35 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.336 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-AETMIZW2.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m14.78 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.246 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-IGX5MBNU.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m15.00 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.333 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-2QZUVEH4.js[39m  [2m | [22m[2madmin-dashboard-component[22m[2m | [22m [36m40.56 kB[39m[2m | [22m
+[32mchunk-7SGWLIXP.js[39m  [2m | [22m[2m-[22m                        [2m | [22m [36m21.45 kB[39m[2m | [22m
+[32mchunk-HHY5ONGC.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m15.00 kB[39m[2m | [22m
+[32mchunk-RO6FMNSZ.js[39m  [2m | [22m[2mprofiles-component[22m       [2m | [22m [36m14.43 kB[39m[2m | [22m
+[32mchunk-B7RTEKWO.js[39m  [2m | [22m[2malerts-component[22m         [2m | [22m [36m12.70 kB[39m[2m | [22m
+[32mchunk-NSSMYCR3.js[39m  [2m | [22m[2mreports-component[22m        [2m | [22m [36m12.66 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.156 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                     [2m | [22m[36m222.38 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                    [2m | [22m [1mRaw size[22m
+[32mchunk-RXIATC3U.js[39m  [2m | [22m[2madmin-dashboard-component[22m[2m | [22m [36m40.56 kB[39m[2m | [22m
+[32mchunk-3Q27UZV6.js[39m  [2m | [22m[2m-[22m                        [2m | [22m [36m21.55 kB[39m[2m | [22m
+[32mchunk-6AHQREFU.js[39m  [2m | [22m[2mprofile-details-component[22m[2m | [22m [36m15.00 kB[39m[2m | [22m
+[32mchunk-PRNAMGX6.js[39m  [2m | [22m[2mprofiles-component[22m       [2m | [22m [36m14.43 kB[39m[2m | [22m
+[32mchunk-4OVI5DCU.js[39m  [2m | [22m[2malerts-component[22m         [2m | [22m [36m12.70 kB[39m[2m | [22m
+[32mchunk-5S3UI5YQ.js[39m  [2m | [22m[2mreports-component[22m        [2m | [22m [36m12.66 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.462 seconds]
+
+Page reload sent to client(s).

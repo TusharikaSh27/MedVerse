@@ -1,0 +1,346 @@
+<div class="page-shell">
+  <app-layout-sidebar [menuItems]="sidebarItems" (logoutClicked)="openLogoutModal()">
+  </app-layout-sidebar>
+
+  <main class="main-content">
+    <app-page-header
+      breadcrumbRoot="Doctor Portal"
+      breadcrumbRootRoute="/doctor/home"
+      breadcrumbCurrent="Appointments"
+      title="Manage Appointments"
+      subtitle="View appointments booked by patients, confirm scheduled visits, reject requests, or reschedule to new slots."
+      [badgeText]="doctorBadgeText"
+      [avatarText]="doctorAvatarText"
+      [avatarImage]="doctorPhotoUrl"
+      [showSearch]="false"
+      [showNotificationButton]="false"
+      theme="light">
+    </app-page-header>
+
+    <!-- Doctor Appointment Hero -->
+    <section class="appointment-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Doctor Schedule</span>
+        <h2>Your Booked Appointments</h2>
+        <p>
+          Confirm incoming patient appointments, reject them with explanation, or reschedule to another day. 
+          Note: To avoid double-booking, once a slot is active on any day, all other slots on that day are blocked automatically.
+        </p>
+      </div>
+    </section>
+
+    <!-- List of Appointments -->
+    <section class="appointments-history-section">
+      <div class="card-glass history-card">
+        <div class="card-header">
+          <h3>Patient Bookings</h3>
+          <button type="button" class="btn-refresh-history" (click)="loadAppointments()">
+            🔄 Refresh List
+          </button>
+        </div>
+
+        <div class="loading-card" *ngIf="isLoading">
+          Loading appointments list...
+        </div>
+
+        <app-empty-state
+          *ngIf="appointments.length === 0 && !isLoading"
+          icon="📅"
+          title="No appointments assigned"
+          message="No patients have booked appointments with you yet. Share your profile ID so patients can authorize active access and book.">
+        </app-empty-state>
+
+        <div class="table-responsive" *ngIf="appointments.length > 0 && !isLoading">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Appointment Date</th>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th>Notes / Reasons</th>
+                <th>Feedback</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let app of appointments">
+                <td>
+                  <div class="patient-cell">
+                    <div class="avatar-sm patient-avatar">
+                      {{ app.patientName ? app.patientName.charAt(0).toUpperCase() : 'P' }}
+                    </div>
+                    <div>
+                      <strong>{{ app.patientName }}</strong>
+                      <span class="subtext">ID: {{ app.patientId }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ app.appointmentDate | date:'mediumDate' }}</strong>
+                </td>
+                <td>
+                  <span class="time-slot-badge">{{ app.timeSlot }}</span>
+                </td>
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(app.status)">
+                    {{ app.status }}
+                  </span>
+                </td>
+                <td class="reason-cell">
+                  <span *ngIf="app.rescheduleReason" class="reason-text">
+                    {{ app.rescheduleReason }}
+                  </span>
+                  <span *ngIf="!app.rescheduleReason" class="muted-text">
+                    —
+                  </span>
+                </td>
+                <td>
+                  <div *ngIf="app.rating != null; else noDoctorFeedback" 
+                       class="rating-display interactive-stars" 
+                       (click)="viewFeedbackDetails(app)">
+                    <span 
+                      *ngFor="let star of getStars(app.rating)" 
+                      class="star-icon"
+                      [class.empty]="star === 0">
+                      ★
+                    </span>
+                  </div>
+                  <ng-template #noDoctorFeedback>
+                    <span class="muted-text">—</span>
+                  </ng-template>
+                </td>
+                <td>
+                  <div class="action-buttons-cell" *ngIf="app.status === 'PENDING' || app.status === 'RESCHEDULED'">
+                    <button 
+                      type="button" 
+                      class="btn-confirm-sm" 
+                      [disabled]="isSubmittingAction" 
+                      (click)="triggerConfirm(app)">
+                      Confirm
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-resch-sm" 
+                      [disabled]="isSubmittingAction" 
+                      (click)="openRescheduleModal(app)">
+                      Reschedule
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-reject-sm" 
+                      [disabled]="isSubmittingAction" 
+                      (click)="openRejectModal(app)">
+                      Reject
+                    </button>
+                  </div>
+                  
+                  <div class="action-buttons-cell" *ngIf="app.status === 'CONFIRMED'">
+                    <button 
+                      type="button" 
+                      class="btn-confirm-sm" 
+                      [disabled]="isSubmittingAction" 
+                      (click)="triggerDone(app)">
+                      Done
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-resch-sm" 
+                      [disabled]="isSubmittingAction" 
+                      (click)="openRescheduleModal(app)">
+                      Reschedule
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-reject-sm" 
+                      [disabled]="isSubmittingAction" 
+                      (click)="openRejectModal(app)">
+                      Reject
+                    </button>
+                  </div>
+
+                  <span *ngIf="app.status === 'REJECTED' || app.status === 'COMPLETED'" class="muted-text">
+                    No Actions
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Reject Modal -->
+<div class="modal-backdrop-glass" *ngIf="showRejectModal">
+  <div class="modal-box-glass">
+    <div class="modal-header">
+      <h3>Reject Appointment</h3>
+      <button type="button" class="close-btn" (click)="closeRejectModal()">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <p>Please provide a reason for rejecting the appointment request from <strong>{{ activeAppointment?.patientName }}</strong>.</p>
+      
+      <div class="form-group">
+        <label for="rejectReason">Rejection / Cancellation Reason</label>
+        <textarea 
+          id="rejectReason" 
+          rows="3" 
+          [(ngModel)]="rejectReason" 
+          placeholder="e.g. Schedule conflict, out of town, doctor busy..." 
+          required></textarea>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="closeRejectModal()" [disabled]="isSubmittingAction">Cancel</button>
+      <button type="button" class="btn-reject-modal" (click)="triggerRejectSubmit()" [disabled]="isSubmittingAction || !rejectReason.trim()">
+        {{ isSubmittingAction ? 'Rejecting...' : 'Reject Appointment' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Reschedule Modal -->
+<div class="modal-backdrop-glass" *ngIf="showRescheduleModal">
+  <div class="modal-box-glass reschedule-modal-box">
+    <div class="modal-header">
+      <h3>Reschedule Appointment</h3>
+      <button type="button" class="close-btn" (click)="closeRescheduleModal()">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <p>Reschedule the appointment for <strong>{{ activeAppointment?.patientName }}</strong> to a new date and time slot.</p>
+      
+      <div class="form-group margin-bottom-15">
+        <label for="reschedDate">New Date</label>
+        <input 
+          type="date" 
+          id="reschedDate" 
+          [(ngModel)]="newDate" 
+          [min]="rescheduleMinDate"
+          (change)="onRescheduleDateChange()" 
+          required>
+      </div>
+
+      <!-- Slots selection -->
+      <div class="slots-container" *ngIf="newDate">
+        <h4 class="slots-title">Available Slots on Selected Date</h4>
+        <div class="loader-slots" *ngIf="isLoadingSlots">
+          Loading slots...
+        </div>
+        
+        <div class="slots-grid" *ngIf="!isLoadingSlots">
+          <button
+            type="button"
+            *ngFor="let s of slots"
+            class="slot-btn"
+            [class.selected]="newSlot === s.timeSlot"
+            [class.booked]="s.status === 'BOOKED'"
+            [class.blocked]="s.status === 'BLOCKED'"
+            [disabled]="s.status === 'BOOKED' || s.status === 'BLOCKED'"
+            (click)="newSlot = s.timeSlot">
+            <span class="slot-time">{{ s.timeSlot }}</span>
+            <span class="slot-status-label">
+              {{ s.status === 'AVAILABLE' ? 'Available' : s.status === 'BOOKED' ? 'Booked' : 'Blocked' }}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group margin-top-15">
+        <label for="reschedReason">Reschedule Explanation</label>
+        <textarea 
+          id="reschedReason" 
+          rows="3" 
+          [(ngModel)]="rescheduleReason" 
+          placeholder="e.g. Doctor is in emergency, moving slot to afternoon..." 
+          required></textarea>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="closeRescheduleModal()" [disabled]="isSubmittingAction">Cancel</button>
+      <button 
+        type="button" 
+        class="btn-primary" 
+        (click)="triggerRescheduleSubmit()" 
+        [disabled]="isSubmittingAction || !newDate || !newSlot || !rescheduleReason.trim()">
+        {{ isSubmittingAction ? 'Rescheduling...' : 'Confirm Reschedule' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Action Verification Modal -->
+<div class="modal-backdrop-glass verification-modal-backdrop" *ngIf="showVerificationModal">
+  <div class="modal-box-glass">
+    <div class="modal-header">
+      <h3>{{ verificationTitle }}</h3>
+      <button type="button" class="close-btn" (click)="cancelVerification()">&times;</button>
+    </div>
+    
+    <div class="modal-body">
+      <p>{{ verificationMessage }}</p>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="cancelVerification()" [disabled]="isSubmittingAction">No, Cancel</button>
+      <button type="button" class="btn-primary" (click)="proceedWithVerification()" [disabled]="isSubmittingAction">Yes, Proceed</button>
+    </div>
+  </div>
+</div>
+
+<!-- Feedback Viewer Modal -->
+<div class="modal-backdrop-glass" *ngIf="showFeedbackViewerModal">
+  <div class="modal-box-glass feedback-viewer-modal">
+    <div class="modal-header">
+      <h3>Patient Feedback Details</h3>
+      <button type="button" class="close-btn" (click)="closeFeedbackViewerModal()">&times;</button>
+    </div>
+    
+    <div class="modal-body feedback-details">
+      <div class="feedback-rating-row">
+        <strong>Rating:</strong>
+        <div class="rating-display">
+          <span 
+            *ngFor="let star of getStars(viewerFeedback.rating)" 
+            class="star-icon"
+            [class.empty]="star === 0">
+            ★
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <strong>Title:</strong>
+        <h4 class="feedback-title-view">{{ viewerFeedback.title }}</h4>
+      </div>
+
+      <div>
+        <strong>Comments:</strong>
+        <p class="feedback-desc-view">{{ viewerFeedback.description }}</p>
+      </div>
+    </div>
+    
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="closeFeedbackViewerModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<app-logout-confirm-modal
+  [open]="showLogoutModal"
+  (cancelled)="closeLogoutModal()"
+  (confirmed)="confirmLogout()">
+</app-logout-confirm-modal>
+
+<!-- Toast Notifications -->
+<app-toast-message
+  *ngIf="showToast"
+  [message]="toastMessage"
+  [type]="toastType">
+</app-toast-message>

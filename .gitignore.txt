@@ -1,0 +1,46 @@
+############################
+# IntelliJ
+############################
+.idea/
+*.iml
+
+############################
+# Spring Boot
+############################
+MedVerse_Backend/target/
+MedVerse_Backend/run-logs/
+
+############################
+# Backend Logs
+############################
+MedVerse_Backend/backend-live*
+MedVerse_Backend/backend-run*
+MedVerse_Backend/backend-otp-live*
+
+############################
+# Angular
+############################
+MedVerse_Frontend/node_modules/
+MedVerse_Frontend/dist/
+MedVerse_Frontend/.angular/
+
+############################
+# VS Code
+############################
+.vscode/
+
+############################
+# OS
+############################
+Thumbs.db
+.DS_Store
+
+############################
+# Logs
+############################
+*.log
+
+############################
+# Environment
+############################
+.env

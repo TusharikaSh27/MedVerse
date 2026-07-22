@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.tcs.medverse.integration.ApiWorkflowIntegrationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.49 s -- in com.tcs.medverse.integration.ApiWorkflowIntegrationTests

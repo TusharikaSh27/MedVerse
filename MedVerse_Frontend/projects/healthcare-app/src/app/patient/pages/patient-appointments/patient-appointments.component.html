@@ -1,0 +1,278 @@
+<div class="page-shell">
+  <app-layout-sidebar [menuItems]="menuItems" (logoutClicked)="openLogoutModal()">
+  </app-layout-sidebar>
+
+  <main class="main-content">
+    <app-page-header
+      breadcrumbRoot="Patient Portal"
+      breadcrumbRootRoute="/patient/home"
+      breadcrumbCurrent="Appointments"
+      title="Doctor Appointments"
+      subtitle="Select a doctor who has active profile access, choose an available date and slot, and book your appointment."
+      [badgeText]="patientBadgeText"
+      [avatarText]="patientAvatarText"
+      [avatarImage]="patientPhotoUrl"
+      [showSearch]="false"
+      [showNotificationButton]="false"
+      theme="patient">
+    </app-page-header>
+
+    <!-- Appointment Hero Info -->
+    <section class="appointment-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Seamless Booking</span>
+        <h2>Schedule a Visit with Your Doctor</h2>
+        <p>
+          Book appointments with authorized doctors who currently hold active access to your clinical profile. 
+          To protect doctor scheduling, only one slot can be active per doctor on any day. All other slots are blocked once a booking exists.
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking Form and Slots Selection -->
+    <section class="booking-section">
+      <div class="card-glass booking-card">
+        <div class="card-header">
+          <h3>Book New Appointment</h3>
+        </div>
+
+        <!-- No Doctors Alert -->
+        <div class="alert-info-card" *ngIf="authorizedDoctors.length === 0 && !isLoading">
+          <span class="alert-icon">🔒</span>
+          <div>
+            <h4>No Active Doctor Sessions Found</h4>
+            <p>You can only book appointments with doctors who have active approved access to your profile. Please go to <strong>Access Requests</strong> or have a doctor request profile access first.</p>
+          </div>
+        </div>
+
+        <form (submit)="$event.preventDefault(); bookAppointment()" *ngIf="authorizedDoctors.length > 0">
+          <div class="form-row-grid">
+            <div class="form-group">
+              <label for="doctorSelect">Select Doctor</label>
+              <select id="doctorSelect" [(ngModel)]="selectedDoctorId" name="doctorSelect" (change)="onDoctorOrDateChange()" required>
+                <option value="" disabled selected>-- Choose a Doctor --</option>
+                <option *ngFor="let doc of authorizedDoctors" [value]="doc.doctorId">
+                  Dr. {{ doc.fullName }} ({{ doc.department || 'General Practice' }} - {{ doc.designation || 'Specialist' }})
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dateSelect">Select Date</label>
+              <input 
+                type="date" 
+                id="dateSelect" 
+                [(ngModel)]="selectedDate" 
+                name="dateSelect" 
+                [min]="todayStr"
+                (change)="onDoctorOrDateChange()" 
+                required>
+            </div>
+          </div>
+
+          <!-- Slots Container -->
+          <div class="slots-container" *ngIf="selectedDoctorId && selectedDate">
+            <h4 class="slots-title">Available Time Slots</h4>
+            
+            <div class="loader-slots" *ngIf="isLoadingSlots">
+              Loading available slots...
+            </div>
+
+            <div class="slots-grid" *ngIf="!isLoadingSlots">
+              <button
+                type="button"
+                *ngFor="let s of slots"
+                class="slot-btn"
+                [class.selected]="selectedSlot === s.timeSlot"
+                [class.booked]="s.status === 'BOOKED'"
+                [class.blocked]="s.status === 'BLOCKED'"
+                [disabled]="s.status === 'BOOKED' || s.status === 'BLOCKED' || isSubmitting"
+                (click)="selectedSlot = s.timeSlot">
+                <span class="slot-time">{{ s.timeSlot }}</span>
+                <span class="slot-status-label">
+                  {{ s.status === 'AVAILABLE' ? 'Available' : s.status === 'BOOKED' ? 'Booked' : 'Blocked' }}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-actions" *ngIf="selectedDoctorId && selectedDate && !isLoadingSlots">
+            <button 
+              type="submit" 
+              class="btn-primary" 
+              [disabled]="!selectedSlot || isSubmitting">
+              {{ isSubmitting ? 'Booking Slot...' : 'Confirm Appointment Booking' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Booked Appointments Table -->
+    <section class="appointments-history-section">
+      <div class="card-glass history-card">
+        <div class="card-header">
+          <h3>Your Appointments History</h3>
+          <button type="button" class="btn-refresh-history" (click)="loadAppointments()">
+            🔄 Refresh
+          </button>
+        </div>
+
+        <div class="loading-card" *ngIf="isLoading">
+          Loading appointments...
+        </div>
+
+        <app-empty-state
+          *ngIf="appointments.length === 0 && !isLoading"
+          icon="📅"
+          title="No appointments booked"
+          message="You haven't booked any appointments yet. Choose an authorized doctor above to schedule your first visit.">
+        </app-empty-state>
+
+        <div class="table-responsive" *ngIf="appointments.length > 0 && !isLoading">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Appointment Date</th>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th>Notes / Rejection / Reschedule Reason</th>
+                <th>Feedback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let app of appointments">
+                <td>
+                  <div class="doctor-cell">
+                    <div class="avatar-sm">
+                      {{ app.doctorName ? app.doctorName.charAt(0).toUpperCase() : 'D' }}
+                    </div>
+                    <div>
+                      <strong>Dr. {{ app.doctorName }}</strong>
+                      <span class="subtext">ID: {{ app.doctorId }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <strong>{{ app.appointmentDate | date:'mediumDate' }}</strong>
+                </td>
+                <td>
+                  <span class="time-slot-badge">{{ app.timeSlot }}</span>
+                </td>
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(app.status)">
+                    {{ app.status }}
+                  </span>
+                </td>
+                <td class="reason-cell">
+                  <span *ngIf="app.rescheduleReason" class="reason-text">
+                    {{ app.rescheduleReason }}
+                  </span>
+                  <span *ngIf="!app.rescheduleReason" class="muted-text">
+                    —
+                  </span>
+                </td>
+                <td>
+                  <div *ngIf="app.status === 'COMPLETED'; else noFeedback">
+                    <button 
+                      *ngIf="app.rating == null; else feedbackStars" 
+                      type="button" 
+                      class="btn-feedback" 
+                      (click)="openFeedbackModal(app.appointmentId)">
+                      Give Feedback
+                    </button>
+                    <ng-template #feedbackStars>
+                      <div class="rating-display" [title]="app.feedbackTitle + ': ' + app.feedbackDescription">
+                        <span 
+                          *ngFor="let star of getStars(app.rating)" 
+                          class="star-icon"
+                          [class.empty]="star === 0">
+                          ★
+                        </span>
+                      </div>
+                    </ng-template>
+                  </div>
+                  <ng-template #noFeedback>
+                    <span class="muted-text">—</span>
+                  </ng-template>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<app-logout-confirm-modal
+  [open]="showLogoutModal"
+  (cancelled)="closeLogoutModal()"
+  (confirmed)="confirmLogout()">
+</app-logout-confirm-modal>
+
+<!-- Feedback Modal -->
+<div class="modal-backdrop" *ngIf="showFeedbackModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>Submit Doctor Feedback</h3>
+      <button class="btn-close" (click)="closeFeedbackModal()">&times;</button>
+    </div>
+    
+    <form (submit)="$event.preventDefault(); submitFeedback()">
+      <!-- Interactive Stars Rating -->
+      <div class="feedback-stars-selector">
+        <span 
+          *ngFor="let s of [1, 2, 3, 4, 5]" 
+          class="star-interactive" 
+          [class.filled]="s <= feedbackRating"
+          [class.hovered]="s <= hoveredRating"
+          (click)="setRating(s)"
+          (mouseenter)="setHoveredRating(s)"
+          (mouseleave)="setHoveredRating(0)">
+          ★
+        </span>
+      </div>
+
+      <div class="form-group-feedback">
+        <label for="feedbackTitle">Feedback Title</label>
+        <input 
+          type="text" 
+          id="feedbackTitle" 
+          [(ngModel)]="feedbackTitle" 
+          name="feedbackTitle" 
+          placeholder="E.g., Great consultation, very helpful" 
+          required>
+      </div>
+
+      <div class="form-group-feedback">
+        <label for="feedbackDesc">Description</label>
+        <textarea 
+          id="feedbackDesc" 
+          [(ngModel)]="feedbackDescription" 
+          name="feedbackDesc" 
+          rows="4" 
+          placeholder="Write your feedback details here..." 
+          required></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" (click)="closeFeedbackModal()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <button type="submit" class="btn-primary" [disabled]="isSubmitting || !feedbackRating || !feedbackTitle.trim() || !feedbackDescription.trim()">
+          {{ isSubmitting ? 'Submitting...' : 'Submit Feedback' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notifications -->
+<app-toast-message
+  *ngIf="showToast"
+  [message]="toastMessage"
+  [type]="toastType">
+</app-toast-message>

@@ -1,0 +1,665 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f6f8ff;
+  color: #07144f;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(99, 91, 255, 0.08), transparent 32%),
+    radial-gradient(circle at 88% 26%, rgba(14, 165, 233, 0.08), transparent 30%),
+    linear-gradient(180deg, #f7f8ff 0%, #eef3ff 100%);
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 36px 30px;
+  overflow: hidden;
+}
+
+.appointment-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(99, 91, 255, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 248, 255, 0.9));
+  box-shadow: 0 16px 45px rgba(54, 63, 110, 0.08);
+}
+
+.eyebrow {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #0284c7;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.12);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.appointment-hero h2 {
+  margin: 0;
+  color: #07144f;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.appointment-hero p {
+  max-width: 780px;
+  margin: 10px 0 0;
+  color: #4b587c;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.card-glass {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 36px rgba(54, 63, 110, 0.06);
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-glass:hover {
+  box-shadow: 0 16px 42px rgba(54, 63, 110, 0.09);
+}
+
+.card-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(99, 91, 255, 0.1);
+  padding-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #07144f;
+}
+
+.btn-refresh-history {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 91, 255, 0.2);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4f32d8;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-refresh-history:hover {
+  background: rgba(99, 91, 255, 0.05);
+}
+
+.appointments-history-section {
+  margin-bottom: 40px;
+}
+
+.history-card {
+  padding: 24px 0 0;
+}
+
+.history-card .card-header {
+  margin: 0 24px 16px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.appointments-table th {
+  padding: 14px 24px;
+  background: rgba(246, 248, 255, 0.6);
+  border-bottom: 1px solid rgba(99, 91, 255, 0.1);
+  color: #3b487c;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.appointments-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(99, 91, 255, 0.06);
+  color: #07144f;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.appointments-table tr:hover td {
+  background: rgba(99, 91, 255, 0.01);
+}
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.10);
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  border: 1px solid rgba(14, 165, 233, 0.15);
+}
+
+.subtext {
+  display: block;
+  font-size: 11.5px;
+  color: #7c8ba1;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.time-slot-badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.15);
+  color: #0369a1;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.status-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.status-confirmed {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #15803d;
+}
+
+.status-pending {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: #b45309;
+}
+
+.status-rejected {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #b91c1c;
+}
+
+.status-rescheduled {
+  background: rgba(99, 91, 255, 0.08);
+  border: 1px solid rgba(99, 91, 255, 0.2);
+  color: #4f32d8;
+}
+
+.status-unknown {
+  background: #f1f3f7;
+  color: #4b5563;
+}
+
+.reason-cell {
+  max-width: 260px;
+}
+
+.reason-text {
+  font-size: 13px;
+  color: #4b587c;
+  font-weight: 550;
+  line-height: 1.4;
+  display: block;
+}
+
+.muted-text {
+  color: #a0aec0;
+}
+
+.loading-card {
+  padding: 40px;
+  text-align: center;
+  color: #4f32d8;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.action-buttons-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-confirm-sm {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #22c55e;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-confirm-sm:hover {
+  background: #16a34a;
+}
+
+.btn-resch-sm {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(99, 91, 255, 0.2);
+  background: #fff;
+  color: #4f32d8;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-resch-sm:hover {
+  background: rgba(99, 91, 255, 0.05);
+}
+
+.btn-reject-sm {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-reject-sm:hover {
+  background: #dc2626;
+}
+
+/* Modals glassmorphism style */
+.modal-backdrop-glass {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(7, 20, 79, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-box-glass {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(7, 20, 79, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalEnter 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reschedule-modal-box {
+  max-width: 620px;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(99, 91, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 850;
+  color: #07144f;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #7c8ba1;
+  padding: 0;
+}
+
+.close-btn:hover {
+  color: #07144f;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-body p {
+  margin: 0 0 16px;
+  color: #4b587c;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 550;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3b487c;
+}
+
+.form-group textarea,
+.form-group input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 91, 255, 0.2);
+  background: #fff;
+  color: #07144f;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.form-group textarea:focus,
+.form-group input:focus {
+  border-color: #4f32d8;
+  box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.12);
+}
+
+.margin-bottom-15 {
+  margin-bottom: 15px;
+}
+
+.margin-top-15 {
+  margin-top: 15px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  background: rgba(246, 248, 255, 0.5);
+  border-top: 1px solid rgba(99, 91, 255, 0.1);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-cancel {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 91, 255, 0.25);
+  background: #fff;
+  color: #3b487c;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  background: rgba(246, 248, 255, 0.8);
+}
+
+.btn-reject-modal {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-reject-modal:hover {
+  background: #dc2626;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #4f32d8;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #3e24bd;
+}
+
+.btn-primary:disabled {
+  background: #b1b5cc;
+  cursor: not-allowed;
+}
+
+/* Slots for rescheduling in reschedule modal */
+.slots-container {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(246, 248, 255, 0.8);
+  border: 1px dashed rgba(99, 91, 255, 0.2);
+  margin-top: 10px;
+}
+
+.slots-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 850;
+  color: #07144f;
+}
+
+.loader-slots {
+  color: #4f32d8;
+  font-weight: 650;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 91, 255, 0.12);
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.slot-btn:hover:not(:disabled) {
+  border-color: #4f32d8;
+  background: rgba(99, 91, 255, 0.04);
+}
+
+.slot-btn.selected {
+  background: #4f32d8;
+  border-color: #4f32d8;
+  color: #fff;
+}
+
+.slot-btn.selected .slot-status-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.slot-btn.booked {
+  background: #ffebeb;
+  border-color: #ffb8b8;
+  color: #c93b3b;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.slot-btn.booked .slot-status-label {
+  color: #b82d2d;
+}
+
+.slot-btn.blocked {
+  background: #f1f3f7;
+  border-color: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.slot-btn.blocked .slot-status-label {
+  color: #6b7280;
+}
+
+.slot-time {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.slot-status-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+.verification-modal-backdrop {
+  z-index: 1100 !important;
+}
+
+.status-completed {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #047857;
+}
+
+.rating-display {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star-icon {
+  font-size: 16px;
+  color: #ffb800;
+}
+
+.star-icon.empty {
+  color: #cbd5e1;
+}
+
+.interactive-stars {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.interactive-stars:hover {
+  transform: scale(1.15);
+}
+
+.feedback-viewer-modal {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.15);
+  animation: scaleIn 0.3s forwards cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feedback-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.feedback-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-title-view {
+  font-size: 18px;
+  font-weight: 800;
+  color: #07144f;
+  margin: 0;
+}
+
+.feedback-desc-view {
+  font-size: 14.5px;
+  color: #4b587c;
+  line-height: 1.6;
+  background: rgba(246, 248, 255, 0.5);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(99, 91, 255, 0.08);
+  white-space: pre-wrap;
+}
